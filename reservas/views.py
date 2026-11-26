@@ -44,6 +44,10 @@ def solicitar_reserva(request):
         "luna_videos": Video.objects.filter(activo=True, categoria=CategoriaFoto.LUNA),
         "arena_fotos": Foto.objects.filter(activa=True, categoria=CategoriaFoto.ARENA),
         "arena_videos": Video.objects.filter(activo=True, categoria=CategoriaFoto.ARENA),
+        "tour_fotos": Foto.objects.filter(activa=True, categoria=CategoriaFoto.TOUR),
+        "tour_videos": Video.objects.filter(activo=True, categoria=CategoriaFoto.TOUR),
+        "talleres_fotos": Foto.objects.filter(activa=True, categoria=CategoriaFoto.TALLERES),
+        "talleres_videos": Video.objects.filter(activo=True, categoria=CategoriaFoto.TALLERES),
     }
     return render(request, "reservas/inicio.html", contexto)
 

@@ -866,3 +866,16 @@ msgstr "Rent the patio and outdoor areas for barbecues, birthdays, weddings and 
 
 msgid "Trabajamos con transparencia. Queremos que conozcas quiénes somos y cómo trabajamos antes de reservar, por eso ponemos a tu disposición los certificados y registros que respaldan nuestro servicio. Revísalos con el botón de abajo y, si tienes dudas, escríbenos."
 msgstr "We work with transparency. We want you to know who we are and how we work before you book, so we make available the certificates and registrations that back our service. Review them with the button below and, if you have any questions, write to us."
+
+msgid "Experiencias únicas"
+msgstr "Unique experiences"
+
+msgid "Atendemos a grupos de trabajo, grupos familiares, instituciones y empresas, para garantizar una experiencia tranquila y personalizada. Consulta por tu proyecto y hagamos que tu experiencia sea única: nos adaptamos a lo que tú y tu grupo necesitan."
+msgstr "We welcome work groups, family groups, institutions and companies, to guarantee a calm and personalized experience. Tell us about your project and let's make your experience unique: we adapt to what you and your group need."
+
+msgid "Habitación Doble"
+msgstr "Double Room"
+
+msgid "Habitación Triple"
+msgstr "Triple Room"
+

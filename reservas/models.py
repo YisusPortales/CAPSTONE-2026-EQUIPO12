@@ -275,9 +275,13 @@ class CategoriaFoto(models.TextChoices):
     HABITACIONES = "habitaciones", _("Habitaciones")
     LUNA = "luna", _("Baño de luna")
     ARENA = "arena", _("Baño de arena volcánica")
+    TOUR = "tour", _("Tour de las viñas")
+    TALLERES = "talleres", _("Talleres y experiencias únicas")
 
 # Estas categorías solo se ven dentro de los paneles de Experiencias, no en la Galería.
-CATEGORIAS_EXPERIENCIA = (CategoriaFoto.LUNA, CategoriaFoto.ARENA)
+CATEGORIAS_EXPERIENCIA = (
+    CategoriaFoto.LUNA, CategoriaFoto.ARENA, CategoriaFoto.TOUR, CategoriaFoto.TALLERES,
+)
 
 
 class Foto(models.Model):

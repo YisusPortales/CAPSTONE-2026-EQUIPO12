@@ -866,3 +866,16 @@ msgstr "Alugue o pátio e os espaços externos para churrascos, aniversários, c
 
 msgid "Trabajamos con transparencia. Queremos que conozcas quiénes somos y cómo trabajamos antes de reservar, por eso ponemos a tu disposición los certificados y registros que respaldan nuestro servicio. Revísalos con el botón de abajo y, si tienes dudas, escríbenos."
 msgstr "Trabalhamos com transparência. Queremos que você saiba quem somos e como trabalhamos antes de reservar, por isso disponibilizamos os certificados e registros que respaldam nosso serviço. Confira-os no botão abaixo e, em caso de dúvidas, escreva para nós."
+
+msgid "Experiencias únicas"
+msgstr "Experiências únicas"
+
+msgid "Atendemos a grupos de trabajo, grupos familiares, instituciones y empresas, para garantizar una experiencia tranquila y personalizada. Consulta por tu proyecto y hagamos que tu experiencia sea única: nos adaptamos a lo que tú y tu grupo necesitan."
+msgstr "Atendemos grupos de trabalho, grupos familiares, instituições e empresas, para garantir uma experiência tranquila e personalizada. Consulte-nos sobre o seu projeto e façamos da sua experiência algo único: nos adaptamos ao que você e o seu grupo precisam."
+
+msgid "Habitación Doble"
+msgstr "Quarto Duplo"
+
+msgid "Habitación Triple"
+msgstr "Quarto Triplo"
+
