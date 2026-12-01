@@ -10,9 +10,11 @@
     <img src="{% static 'img/portada2.jpg' %}" alt="" class="fondo-slide">
     <img src="{% static 'img/portada3.jpg' %}" alt="" class="fondo-slide" loading="lazy">
   </div>
-  <img src="{% static 'img/portada-noche.jpg' %}" alt="" loading="lazy"
-    class="portada-noche absolute inset-0 -z-20 hidden h-full w-full object-cover object-[50%_65%]">
-  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-bosque-950/80 via-bosque-950/40 to-transparent"></div>
+  <div class="portada-noche absolute inset-0 -z-20 hidden overflow-hidden" data-fondo-carrusel data-intervalo="6500" aria-hidden="true">
+    <img src="{% static 'img/portada-noche.jpg' %}" alt="" class="fondo-slide is-activa" loading="lazy">
+    <img src="{% static 'img/portada-noche2.jpg' %}" alt="" class="fondo-slide" loading="lazy">
+    <img src="{% static 'img/portada-noche3.jpeg' %}" alt="" class="fondo-slide" loading="lazy">
+  </div>
 
   <div class="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:px-8">
     <div>
@@ -67,7 +69,7 @@
   <div class="mx-auto max-w-3xl px-5 text-center lg:px-8">
     <p class="text-[0.7rem] font-medium uppercase tracking-[0.25em] text-terracota-600">{% translate "Nosotros" %}</p>
     <h2 class="mt-4 font-display text-4xl font-light text-bosque-800 md:text-6xl">{% translate "Quiénes somos" %}</h2>
-    <p class="mt-6 leading-relaxed text-tinta/80">{% translate "Somos un hospedaje rural íntimo pensado para el descanso real. Sin televisor en las habitaciones, con Wi-Fi, rodeados de naturaleza y a solo 15 minutos del centro de Pirque." %}</p>
+    <p class="mt-6 leading-relaxed text-tinta/80">{% translate "Somos un hospedaje rural íntimo pensado para el descanso real. Sin televisor en las habitaciones, con Wi-Fi, rodeados de naturaleza y a solo 7 minutos del centro de Pirque." %}</p>
     <p class="mt-6 leading-relaxed text-tinta/80">{% translate "Atendemos a grupos de trabajo, grupos familiares, instituciones y empresas, para garantizar una experiencia tranquila y personalizada. Consulta por tu proyecto y hagamos que tu experiencia sea única: nos adaptamos a lo que tú y tu grupo necesitan." %}</p>    <a href="{% url 'reservas:galeria' %}"
       class="mt-8 inline-flex items-center gap-3 rounded-full bg-bosque-800 px-6 py-3 text-[0.7rem] font-medium uppercase tracking-[0.15em] text-white transition hover:bg-bosque-950">
       {% translate "Ver galería" %} <span aria-hidden="true">→</span>
@@ -88,7 +90,7 @@
     <div class="mt-14 grid gap-5 md:grid-cols-3">
       <button type="button" data-panel="panel-suite"
         class="group relative aspect-[3/4] overflow-hidden rounded-3xl text-left">
-        <img src="{% static 'img/La-suite.jpg' %}" alt=""
+        <img src="{% static 'img/la-suite.jpg' %}" alt=""
           class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
           loading="lazy">
         <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></span>
@@ -273,7 +275,7 @@
     <div class="px-5 py-20 lg:px-16">
       <p class="text-[0.7rem] font-medium uppercase tracking-[0.25em] text-terracota-600">{% translate "Reserva directa · mejor atención" %}</p>
       <h2 class="mt-6 font-display text-5xl font-light leading-tight md:text-7xl">{% translate "Tu descanso comienza aquí." %}</h2>
-      <p class="mt-6 max-w-md text-beige-100/80">{% translate "Cuéntanos cuándo quieres venir. Recibimos un grupo por reserva para que la casa sea realmente de ustedes." %}</p>
+      <p class="mt-6 max-w-md text-beige-100/80">{% translate "Cuéntanos cuándo quieres venir y te confirmaremos la disponibilidad." %}</p>
       <div class="mt-10 flex flex-wrap items-start gap-4">
         <p class="inline-flex h-28 w-28 items-center justify-center rounded-full border border-white/30 text-center font-display leading-tight"
           style="margin:0;padding:.6rem;font-size:.95rem">{% translate "Un grupo por estadía" %}</p>
@@ -424,9 +426,9 @@
 {% translate "Baño privado" as txt_bano_privado %}
 {% translate "Baño compartido" as txt_bano_compartido %}
 {% translate "Camarote + cama individual" as txt_camarote %}
-{% include "reservas/_panel.html" with id="panel-suite" titulo=_("La Suite") imagen_1="img/suite1.jpg" imagen_2="img/bano1.jpg" detalle=txt_bano_privado texto=_("La habitación con baño privado, para quienes buscan más intimidad. Cama matrimonial más una cama de 1 plaza, con espacio para 2 o 3 huéspedes; la ocupación ideal es de dos personas. Cada estadía incluye desayuno con productos locales, Wi-Fi y estacionamiento.") %}
+{% include "reservas/_panel.html" with id="panel-suite" titulo=_("La Suite") imagen_1="img/suite1.jpg" imagen_2="img/bano1.jpg" imagen_3="img/bano3.jpg" detalle=txt_bano_privado texto=_("La habitación con baño privado, para quienes buscan más intimidad. Cama matrimonial más una cama de 1 plaza, con espacio para 2 o 3 huéspedes; la ocupación ideal es de dos personas. Cada estadía incluye desayuno con productos locales, Wi-Fi y estacionamiento.") %}
 {% include "reservas/_panel.html" with id="panel-familiar-1" titulo=_("Habitación Doble") imagen_1="img/habitaciondoble.jpg" imagen_2="img/bano2.jpg" detalle=txt_camarote texto=_("Una habitación flexible para grupos y familias. Camarote y cama individual, con baño compartido. La ocupación ideal es de dos personas, con posibilidad de sumar camas. Cada estadía incluye desayuno con productos locales, Wi-Fi y estacionamiento.") %}
-{% include "reservas/_panel.html" with id="panel-familiar-2" titulo=_("Habitación Triple") imagen_1="img/habitaciondoble.jpg" imagen_2="img/bano3.jpg" detalle=txt_camarote texto=_("Una habitación flexible para grupos y familias. Camarote y cama individual, con baño compartido. La ocupación ideal es de dos personas, con posibilidad de sumar camas. Cada estadía incluye desayuno con productos locales, Wi-Fi y estacionamiento.") %}
+{% include "reservas/_panel.html" with id="panel-familiar-2" titulo=_("Habitación Triple") imagen_1="img/habitaciondoble.jpg" imagen_2="img/bano2.jpg" detalle=txt_camarote texto=_("Una habitación flexible para grupos y familias. Camarote y cama individual, con baño compartido. La ocupación ideal es de dos personas, con posibilidad de sumar camas. Cada estadía incluye desayuno con productos locales, Wi-Fi y estacionamiento.") %}
 {% include "reservas/_panel.html" with id="panel-tour" fotos=tour_fotos videos=tour_videos titulo=_("Tour de las viñas") detalle=_("Experiencia") cuerpo="reservas/_cuerpo_tour.html" %}
 {% include "reservas/_panel.html" with id="panel-talleres" fotos=talleres_fotos videos=talleres_videos titulo=_("Talleres y experiencias únicas") detalle=_("Experiencia") cuerpo="reservas/_cuerpo_talleres.html" %}
 {% include "reservas/_panel.html" with id="panel-piedra" titulo=_("Baño de arena volcánica") detalle=_("Bienestar") fotos=arena_fotos videos=arena_videos cuerpo="reservas/_cuerpo_arena.html" %}

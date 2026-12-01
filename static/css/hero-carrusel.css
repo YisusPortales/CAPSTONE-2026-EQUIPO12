@@ -10,4 +10,5 @@
 .fondo-slide.is-activa { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .fondo-slide { transition: none; }
+  .portada-noche .fondo-slide { object-position: 50% 65%; }
 }

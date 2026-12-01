@@ -516,8 +516,8 @@ msgid "Tu descanso comienza aquí."
 msgstr "Seu descanso começa aqui."
 
 #: reservas/templates/reservas/inicio.html:218
-msgid "Cuéntanos cuándo quieres venir. Recibimos un grupo por reserva para que la casa sea realmente de ustedes."
-msgstr "Conte-nos quando quer vir. Recebemos um grupo por reserva para que a casa seja realmente de vocês."
+msgid "Cuéntanos cuándo quieres venir y te confirmaremos la disponibilidad."
+msgstr "Conte-nos quando quer vir e confirmaremos a disponibilidade."
 
 #: reservas/templates/reservas/inicio.html:219
 msgid "Un grupo por estadía"
@@ -584,8 +584,8 @@ msgid "Puntuación"
 msgstr "Pontuação"
 
 #: (plantillas agregadas)
-msgid "Somos un hospedaje rural íntimo pensado para el descanso real. Sin televisor en las habitaciones, con Wi-Fi, rodeados de naturaleza y a solo 15 minutos del centro de Pirque."
-msgstr "Somos uma hospedagem rural intimista, pensada para o descanso de verdade. Sem televisão nos quartos, com Wi-Fi, cercados de natureza e a apenas 15 minutos do centro de Pirque."
+msgid "Somos un hospedaje rural íntimo pensado para el descanso real. Sin televisor en las habitaciones, con Wi-Fi, rodeados de naturaleza y a solo 7 minutos del centro de Pirque."
+msgstr "Somos uma hospedagem rural intimista, pensada para o descanso de verdade. Sem televisão nos quartos, com Wi-Fi, cercados de natureza e a apenas 7 minutos do centro de Pirque."
 
 #: (plantillas agregadas)
 msgid "Un retiro de descanso y naturaleza en el corazón de Pirque. Para quienes buscan silencio, comodidad y reconexión."
@@ -879,3 +879,11 @@ msgstr "Quarto Duplo"
 msgid "Habitación Triple"
 msgstr "Quarto Triplo"
 
+msgid "Conoce el hospedaje y su entorno."
+msgstr "Conheça a hospedagem e o seu entorno."
+
+msgid "Reserva con abono"
+msgstr "Reserva com sinal"
+
+msgid "Excelente atención"
+msgstr "Atendimento excelente"

@@ -516,8 +516,8 @@ msgid "Tu descanso comienza aquí."
 msgstr "Your rest begins here."
 
 #: reservas/templates/reservas/inicio.html:218
-msgid "Cuéntanos cuándo quieres venir. Recibimos un grupo por reserva para que la casa sea realmente de ustedes."
-msgstr "Tell us when you'd like to come. We host one group per booking so the house is truly yours."
+msgid "Cuéntanos cuándo quieres venir y te confirmaremos la disponibilidad."
+msgstr "Tell us when you'd like to come and we'll confirm availability."
 
 #: reservas/templates/reservas/inicio.html:219
 msgid "Un grupo por estadía"
@@ -584,8 +584,8 @@ msgid "Puntuación"
 msgstr "Rating"
 
 #: (plantillas agregadas)
-msgid "Somos un hospedaje rural íntimo pensado para el descanso real. Sin televisor en las habitaciones, con Wi-Fi, rodeados de naturaleza y a solo 15 minutos del centro de Pirque."
-msgstr "We are an intimate rural lodge designed for real rest. No TV in the rooms, with Wi-Fi, surrounded by nature and just 15 minutes from the center of Pirque."
+msgid "Somos un hospedaje rural íntimo pensado para el descanso real. Sin televisor en las habitaciones, con Wi-Fi, rodeados de naturaleza y a solo 7 minutos del centro de Pirque."
+msgstr "We are an intimate rural lodge designed for real rest. No TV in the rooms, with Wi-Fi, surrounded by nature and just 7 minutes from the center of Pirque."
 
 #: (plantillas agregadas)
 msgid "Un retiro de descanso y naturaleza en el corazón de Pirque. Para quienes buscan silencio, comodidad y reconexión."
@@ -878,4 +878,13 @@ msgstr "Double Room"
 
 msgid "Habitación Triple"
 msgstr "Triple Room"
+
+msgid "Conoce el hospedaje y su entorno."
+msgstr "Get to know the lodge and its surroundings."
+
+msgid "Reserva con abono"
+msgstr "Booking with deposit"
+
+msgid "Excelente atención"
+msgstr "Excellent service"
 
