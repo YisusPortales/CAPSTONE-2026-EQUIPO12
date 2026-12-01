@@ -44,14 +44,15 @@ def _idioma(s):
 def nueva_solicitud(s):
     """Aviso al administrador (siempre en español) y acuse de recibo al cliente."""
     h = s.huesped
+    habitaciones = "Casa completa" if s.casa_completa else (", ".join(x.nombre for x in s.habitaciones.all()) or "-")
     if settings.NOTIFY_EMAIL:
         _enviar(
             f"Nueva solicitud: {s.nombre_para_mostrar} ({s.fecha_llegada:%d/%m} al {s.fecha_salida:%d/%m})",
             [
                 f"Huésped: {s.nombre_para_mostrar} <{h.email}>",
                 f"Llegada: {s.fecha_llegada:%d/%m/%Y}  ·  Salida: {s.fecha_salida:%d/%m/%Y}  ·  Personas: {s.personas}",
-                "Casa completa: " + ("sí" if s.casa_completa else "no")
-                + "  ·  Prefiere WhatsApp: " + ("sí" if s.contactar_por_whatsapp else "no"),
+                f"Habitaciones: {habitaciones}",
+                "Prefiere WhatsApp: " + ("sí" if s.contactar_por_whatsapp else "no"),
                 f"Comentarios: {s.comentarios or '-'}",
                 "Revísala en /gestion/.",
             ],
@@ -66,6 +67,7 @@ def nueva_solicitud(s):
                     _("Hola %(nombre)s,") % {"nombre": s.nombre_para_mostrar},
                     _("Recibimos tu solicitud para el %(llegada)s al %(salida)s.") % _fechas(s),
                     _("Noches: %(noches)s · Personas: %(personas)s") % {"noches": s.noches, "personas": s.personas},
+                    _("Habitaciones: %(habitaciones)s") % {"habitaciones": habitaciones},
                     _("Todavía no es una reserva confirmada: revisaremos la disponibilidad y te responderemos pronto."),
                     _("Si necesitas cambiar algo, responde a este correo."),
                     "Hospedaje Rural Pirque",

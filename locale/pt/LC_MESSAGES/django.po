@@ -890,3 +890,6 @@ msgstr "Atendimento excelente"
 
 msgid "Elige al menos una habitación."
 msgstr "Escolha pelo menos um quarto."
+
+msgid "Habitaciones: %(habitaciones)s"
+msgstr "Quartos: %(habitaciones)s"
