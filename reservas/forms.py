@@ -34,14 +34,12 @@ class SolicitudReservaForm(forms.ModelForm):
         required=False,
         validators=[telefono_validator],
     )
-    alojamiento = forms.ChoiceField(
-        label=_("Alojamiento"),
-        choices=[
-            (ALOJAMIENTO_CASA, _("Casa completa")),
-            (ALOJAMIENTO_HABITACIONES, _("Habitaciones específicas")),
-        ],
-        initial=ALOJAMIENTO_CASA,
+    alojamiento = forms.CharField(
+        required=False,
+        initial=ALOJAMIENTO_HABITACIONES,
+        widget=forms.HiddenInput,
     )
+
     habitaciones_elegidas = forms.ModelMultipleChoiceField(
         label=_("¿Qué habitaciones?"),
         queryset=Habitacion.objects.none(),
@@ -112,6 +110,9 @@ class SolicitudReservaForm(forms.ModelForm):
     def clean_email(self):
         return self.cleaned_data["email"].strip().lower()
 
+    def clean_alojamiento(self):
+        return self.ALOJAMIENTO_HABITACIONES
+    
     def clean(self):
         datos = super().clean()
         if (
@@ -120,7 +121,7 @@ class SolicitudReservaForm(forms.ModelForm):
         ):
             self.add_error(
                 "habitaciones_elegidas",
-                _("Elige al menos una habitación o selecciona la casa completa."),
+                _("Elige al menos una habitación."),
             )
         if datos.get("contactar_por_whatsapp") and not datos.get("telefono"):
             self.add_error("telefono", _("Necesitamos tu teléfono para contactarte por WhatsApp."))

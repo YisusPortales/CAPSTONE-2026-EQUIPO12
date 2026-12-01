@@ -888,3 +888,5 @@ msgstr "Booking with deposit"
 msgid "Excelente atención"
 msgstr "Excellent service"
 
+msgid "Elige al menos una habitación."
+msgstr "Choose at least one room."

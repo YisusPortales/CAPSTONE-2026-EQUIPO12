@@ -388,9 +388,11 @@
         </div>
         <div id="aviso-fechas" class="sm:col-span-2" aria-live="polite"
           data-cargando="{% translate 'Consultando disponibilidad…' %}"></div>
-        {% include "reservas/_campo.html" with campo=form.personas %}
-        {% include "reservas/_campo.html" with campo=form.alojamiento %}
+        {% include "reservas/_campo.html" with campo=form.personas clase="sm:col-span-2" %}
+        {{ form.alojamiento }}
         <script src="{% static 'js/calendario.js' %}" defer></script>
+        <link rel="stylesheet" href="{% static 'css/telefono.css' %}">
+        <script src="{% static 'js/telefono.js' %}" defer></script>
 
         <div id="bloque-habitaciones" class="sm:col-span-2">
           <p class="mb-2 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-beige-100/70">{{ form.habitaciones_elegidas.label }}</p>

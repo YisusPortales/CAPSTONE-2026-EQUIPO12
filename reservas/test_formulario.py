@@ -28,7 +28,8 @@ class FormularioReservaTests(TestCase):
             "fecha_llegada": self.llegada,
             "fecha_salida": self.salida,
             "personas": 4,
-            "alojamiento": "casa",
+            "alojamiento": "habitaciones",
+            "habitaciones_elegidas": [self.suite.pk],
             "comentarios": "",
         }
         datos.update(cambios)
@@ -39,12 +40,12 @@ class FormularioReservaTests(TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertContains(respuesta, "csrfmiddlewaretoken")
 
-    def test_casa_completa_se_guarda_y_redirige(self):
+    def test_reserva_con_habitaciones_se_guarda_y_redirige(self):
         respuesta = self.client.post(self.url, self.datos())
         self.assertRedirects(respuesta, reverse("reservas:gracias"))
         solicitud = SolicitudReserva.objects.get()
-        self.assertTrue(solicitud.casa_completa)
-        self.assertEqual(solicitud.habitaciones.count(), 0)
+        self.assertFalse(solicitud.casa_completa)
+        self.assertEqual(solicitud.habitaciones.count(), 1)
         self.assertEqual(Huesped.objects.get().email, "ana@example.com")
 
     def test_habitaciones_elegidas_se_guardan(self):
@@ -58,10 +59,21 @@ class FormularioReservaTests(TestCase):
         self.assertEqual(solicitud.habitaciones.count(), 2)
 
     def test_habitaciones_requiere_elegir_al_menos_una(self):
-        respuesta = self.client.post(self.url, self.datos(alojamiento="habitaciones"))
+        respuesta = self.client.post(self.url, self.datos(habitaciones_elegidas=[]))
         self.assertIn("habitaciones_elegidas", respuesta.context["form"].errors)
         self.assertEqual(SolicitudReserva.objects.count(), 0)
 
+    def test_valor_casa_se_ignora_y_no_marca_casa_completa(self):
+        # Un envío antiguo o manipulado con alojamiento="casa" no puede saltarse la regla.
+        sin_habitaciones = self.client.post(
+            self.url, self.datos(alojamiento="casa", habitaciones_elegidas=[])
+        )
+        self.assertIn("habitaciones_elegidas", sin_habitaciones.context["form"].errors)
+        self.assertEqual(SolicitudReserva.objects.count(), 0)
+
+        self.client.post(self.url, self.datos(alojamiento="casa"))
+        self.assertFalse(SolicitudReserva.objects.get().casa_completa)
+    
     def test_rechaza_fecha_pasada(self):
         ayer = (self.hoy - timedelta(days=1)).isoformat()
         respuesta = self.client.post(self.url, self.datos(fecha_llegada=ayer))
