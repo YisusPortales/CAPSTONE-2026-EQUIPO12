@@ -70,7 +70,6 @@ class FormularioReservaTests(TestCase):
         )
         self.assertIn("habitaciones_elegidas", sin_habitaciones.context["form"].errors)
         self.assertEqual(SolicitudReserva.objects.count(), 0)
-
         self.client.post(self.url, self.datos(alojamiento="casa"))
         self.assertFalse(SolicitudReserva.objects.get().casa_completa)
     
